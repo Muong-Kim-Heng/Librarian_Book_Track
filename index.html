@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>LIBRARY</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showSection('books')">Books</button>
+    <button class="tab" onclick="showSection('visitors')">Visitors</button>
+    <button class="tab" onclick="showSection('cards')">Cards</button>
+    <button class="tab" onclick="showSection('stats')">Statistics</button>
+  </nav>
+
+  <div id="section-books" class="section">
+
+    <div class="section-header">
+      <h2>ALL BOOKS:</h2>
+      <button class="btn" onclick="openBookModal()">+ New book</button>
+    </div>
+
+    <div class="controls">
+      <div>
+        Sort by:
+        <select id="book-sort">
+          <option value="id">ID</option>
+          <option value="name">Name</option>
+          <option value="author">Author</option>
+          <option value="copies">Copies</option>
+        </select>
+        <button class="btn-small" onclick="sortBooks()">Sort</button>
+      </div>
+      <div>
+        Search:
+        <input type="text" id="book-search" oninput="searchBooks()" placeholder="type here..." />
+      </div>
+    </div>
+
+    <div id="books-list"></div>
+
+  </div>
+
+  <div id="section-visitors" class="section hidden">
+
+    <div class="section-header">
+      <h2>ALL VISITORS:</h2>
+      <button class="btn" onclick="openVisitorModal()">+ New visitor</button>
+    </div>
+
+    <div class="controls">
+      <div>
+        Sort by:
+        <select id="visitor-sort">
+          <option value="id">ID</option>
+          <option value="name">Name</option>
+        </select>
+        <button class="btn-small" onclick="sortVisitors()">Sort</button>
+      </div>
+      <div>
+        Search:
+        <input type="text" id="visitor-search" oninput="searchVisitors()" placeholder="type here..." />
+      </div>
+    </div>
+
+    <div id="visitors-list"></div>
+
+  </div>
+
+  <div id="section-cards" class="section hidden">
+
+    <div class="section-header">
+      <h2>ALL CARDS:</h2>
+      <button class="btn" onclick="openCardModal()">+ New card</button>
+    </div>
+
+    <div class="controls">
+      <div>
+        Sort by:
+        <select id="card-sort">
+          <option value="id">ID</option>
+          <option value="returnDate">Return date</option>
+        </select>
+        <button class="btn-small" onclick="sortCards()">Sort</button>
+      </div>
+      <div>
+        Search:
+        <input type="text" id="card-search" oninput="searchCards()" placeholder="type here..." />
+      </div>
+    </div>
+
+    <div id="cards-list"></div>
+
+  </div>
+
+  <div id="section-stats" class="section hidden">
+    <div id="stats-content"></div>
+  </div>
+
+  <div id="modal-overlay" class="hidden" onclick="closeModal(event)">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">X</button>
+        <div id="modal-content"></div>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
